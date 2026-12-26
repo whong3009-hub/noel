@@ -843,6 +843,8 @@ async function loadPreloadedPhotos(photoItems){
  let videoCount=0,heavyVideos=0;
  for(const item of items){
   const title=typeof item.title==='string'&&item.title?item.title:t('defaultPhotoTitle');
+  const loadingEl=$('loading');
+  if(loadingEl&&!loadingEl.hidden)loadingEl.textContent=`${t('loading')} (${loaded.length+1}/${items.length})`;
   try{
    const response=await fetch(item.src,{cache:'no-store'});
    if(!response.ok)continue;
