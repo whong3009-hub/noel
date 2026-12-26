@@ -1,0 +1,22 @@
+{
+  "tracks": [
+    {
+      "id": "mr-lawrence",
+      "name": "圣诞快乐，劳伦斯先生",
+      "file": "mr-lawrence.mp3",
+      "artist": "坂本龙一 · Merry Christmas Mr. Lawrence"
+    },
+    {
+      "id": "lumiere-eteinte",
+      "name": "Lumière éteinte (月光散落)",
+      "file": "Lumière éteinte (月光散落).mp3",
+      "artist": ""
+    },
+    {
+      "id": "sakura-tears",
+      "name": "Sakura tears",
+      "file": "Sakura tears.mp3",
+      "artist": ""
+    }
+  ]
+}

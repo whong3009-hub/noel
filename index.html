@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07140f"><title>拾光圣诞 · 手势粒子树</title><link rel="stylesheet" href="christmas.css?v=4"><script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script></head>
+<body>
+<div id="scene" aria-label="可旋转的圣诞粒子场景" data-i18n-aria="sceneAria"></div>
+<header class="topbar"><a class="brand" href="/">✦ <span><span data-i18n="brandTitle">拾光圣诞</span><small data-i18n="brandSubtitle">A LITTLE CHRISTMAS MAGIC</small></span></a><div class="top-actions"><span class="privacy" data-i18n="privacy">本地运行 · 照片不上传</span><button id="fullscreen" class="quiet" title="全屏欣赏，按 Esc 退出" data-i18n="fullscreen" data-i18n-title="fullscreenTitle">全屏欣赏</button></div></header>
+<aside id="gesture-hud" aria-live="polite" aria-label="手势指令反馈" data-i18n-aria="hudAria">
+ <div class="hud-row"><span class="hud-key" data-i18n="hudCommand">指令</span><span id="hud-last" class="hud-val" data-i18n="hudLastWait">等待手势…</span></div>
+ <div class="hud-row"><span class="hud-key" data-i18n="hudMusic">音乐</span><span id="hud-music" class="hud-val" data-i18n="hudMusicEmpty">未导入音乐</span></div>
+ <div class="hud-row"><span class="hud-key" data-i18n="hudShape">形态</span><span id="hud-shape" class="hud-val" data-i18n="shapeName.tree">圣诞树</span></div>
+ <p id="hud-note" class="hud-note" data-i18n="hudNote">右手拇指敲任意手指两下，这里显示命令与结果</p>
+</aside>
+<div id="fullscreen-controls" aria-label="全屏手势控制" data-i18n-aria="fsAria">
+ <button id="fs-gesture" type="button" title="开启/关闭手势 (G)" data-i18n="fsGestureOn" data-i18n-title="fsGestureTitle">开启手势</button>
+ <button id="fs-camera" type="button" title="显示/隐藏摄像头小窗 (C)" data-i18n="fsCameraShow" data-i18n-title="fsCameraTitle">显示小窗</button>
+ <button id="fs-exit" type="button" title="退出全屏 (Esc)" data-i18n="fsExit" data-i18n-title="fsExitTitle">退出全屏</button>
+</div>
+<section class="intro"><div class="edition" data-i18n="edition">CHRISTMAS, IN YOUR HANDS</div><h1 data-i18n-html="headlineHtml">把回忆，<br>藏进一树星光。</h1><p data-i18n-html="subtitleHtml">张开手，让星光散落。<br>轻轻一捏，把珍藏的瞬间带到眼前。</p><label class="upload-button" for="photos" tabindex="0" data-i18n="uploadLabel">＋ 放入我的照片 / 视频</label><input id="photos" type="file" accept="image/*,video/*,.gif,.apng,.mp4,.webm,.mov" multiple hidden><div id="photo-status" class="subtle" role="status" data-i18n="photoStatusHint">点击下方缩略图，先看一张示例照片</div></section>
+<div class="scene-caption"><span id="shape-label">THE CHRISTMAS TREE</span><strong id="shape-description">让美好，慢慢聚拢</strong></div>
+<section class="control-panel" aria-label="手势和摄像头设置" data-i18n-aria="panelAria">
+ <div class="panel-actions">
+  <button id="start" data-i18n="startGesture">开启手势</button><button id="stop" disabled data-i18n="stopCamera">关闭摄像头</button>
+  <button id="guide-toggle" aria-expanded="false" aria-controls="gesture-guide" data-i18n="guideToggle">手势指南</button>
+  <button id="settings-toggle" aria-expanded="false" aria-controls="settings-drawer" data-i18n="settingsToggle">设置</button>
+ </div>
+ <p id="connection" role="status"></p>
+ <section id="gesture-guide" aria-labelledby="guide-toggle" hidden tabindex="0">
+  <dl data-i18n-guide>
+   <dt>🎄 圣诞树 · 握拳</dt><dd>整只手握成拳。星光会盘旋聚回圣诞树，也是每次切换造型后的「归位」动作。</dd>
+   <dt>✧ 星光云 · 手掌张开</dt><dd>五指完全伸直、充分张开（拇指也向外展开）。星云随之散开；保持张掌上下左右滑动手掌，整片星云就跟着移动。</dd>
+   <dt>❋ 圣诞花环 · 比 C 形</dt><dd>单手：拇指与食指分开、围成一个开口的 C 形弧（两指不碰指尖），其余三指自然伸直 → 出现花环。双手：两只手各比一个 C 形、围合成一个完整圆 → 出现花环。</dd>
+   <dt>♡ 爱心 · 半爱心</dt><dd>单手：食指与中指并拢伸开、其余三指收拢，比出爱心的上半弧（心尖尖/大爱心均可）→ 出现爱心。双手：两只手各比半爱心、靠拢对合 → 拼出完整爱心。</dd>
+   <dt>🖼️ 查看照片 · 左手捏合</dt><dd>伸出左手，拇指与食指捏在一起。第一次捏住展示第 1 张照片，松开归位；再捏一次按顺序展示下一张，持续捏住可停留观看。</dd>
+   <dt>👐 双手合十 · 收回星云</dt><dd>两手掌心相对、指尖朝上，双掌合在一起稍停。散开的星云会缓缓盘旋聚回圣诞树。</dd>
+   <dt>↔️ 双掌拉开 · 展开星云</dt><dd>两掌朝前，先自然停住，再慢慢往两侧拉开。星光从起手位置逐渐散开，拉得越开、越快，旋转越明显；停在边缘时星尘继续缓缓流动。</dd>
+  </dl>
+  <p data-i18n="guideTip">提示：保持手掌正对镜头、指尖完整可见，动作稳定片刻更容易识别。单手动作请只让一只手入画。</p>
+ </section>
+ <div id="settings-drawer" hidden>
+<div class="camera-controls">
+ <label><input id="show-camera" type="checkbox" checked><span data-i18n="showCamera">显示摄像头小窗</span></label>
+ <label for="camera-scale" data-i18n="cameraSize">小窗大小</label>
+ <input id="camera-scale" type="range" min="120" max="360" step="10" value="200">
+</div>
+<details id="photo-order-settings"><summary data-i18n="photoOrder">照片顺序</summary>
+ <p class="subtle" data-i18n="photoOrderHint">为照片选择新位置。调整后，下次捏合从第 1 张开始。</p>
+ <ol id="photo-order-list" aria-label="照片播放顺序" data-i18n-aria="photoOrderAria"></ol>
+ <button id="clear-photos" type="button" class="quiet" data-i18n="clearPhotos" hidden>清空已导入照片</button>
+</details>
+<details class="lighting-settings"><summary data-i18n="lightingSettings">光效设置</summary>
+<form id="lighting-controls" class="lighting-form" aria-label="光效设置" data-i18n-aria="lightingSettings">
+ <div><label for="fx-photo-count"><span data-i18n="photoCount">照片球数量</span> <output for="fx-photo-count">7 颗</output></label><input id="fx-photo-count" name="photoCount" type="range" min="1" max="21" step="1" value="7"></div>
+ <div><label for="fx-decoration-count"><span data-i18n="decorationCount">挂饰数量</span> <output for="fx-decoration-count">21 件</output></label><input id="fx-decoration-count" name="decorationCount" type="range" min="1" max="21" step="1" value="21"></div>
+ <label for="fx-greenery"><span data-i18n="treeGreen">树身绿色</span><select id="fx-greenery" name="greenery" data-i18n-options="greenery"><option value="accent">少量点缀</option><option value="balanced" selected>自然绿</option><option value="lush">浓绿</option></select></label>
+ <div class="color-setting"><label for="fx-tree-color"><span data-i18n="treeColorLabel">树体颜色</span> <span class="color-swatch" data-swatch="treeColor" aria-hidden="true"></span></label><select id="fx-tree-color" name="treeColor" data-i18n-options="treeColors"><option value="theme" selected>跟随主题</option><option value="pine">经典松绿</option><option value="jade">翡翠青</option><option value="ice">冰雪蓝</option><option value="violet">星夜紫</option><option value="rose">樱花粉</option><option value="gold">鎏金黄</option><option value="coral">珊瑚红</option><option value="snow">月光银</option></select></div>
+ <div class="color-setting"><label for="fx-ribbon-color"><span data-i18n="ribbonColorLabel">灯带颜色</span> <span class="color-swatch" data-swatch="ribbonColor" aria-hidden="true"></span></label><select id="fx-ribbon-color" name="ribbonColor" data-i18n-options="ribbonColors"><option value="theme" selected>跟随主题</option><option value="gold">暖金</option><option value="amber">琥珀橙</option><option value="ice">冰蓝</option><option value="rose">蜜桃粉</option><option value="violet">星紫</option><option value="mint">薄荷绿</option><option value="white">雪白</option><option value="red">圣诞红</option></select></div>
+ <div><label for="fx-tree"><span data-i18n="treeBrightness">树身亮度</span> <output for="fx-tree">100%</output></label><input id="fx-tree" name="treeBrightness" type="range" min="50" max="150" value="100"></div>
+ <div><label for="fx-cloud"><span data-i18n="cloudBrightness">星云亮度</span> <output for="fx-cloud">100%</output></label><input id="fx-cloud" name="cloudBrightness" type="range" min="50" max="170" value="100"></div>
+ <div><label for="fx-glow"><span data-i18n="glow">柔光光晕</span> <output for="fx-glow">100%</output></label><input id="fx-glow" name="glow" type="range" min="0" max="150" value="100"></div>
+ <div><label for="fx-twinkle"><span data-i18n="twinkle">星芒闪烁</span> <output for="fx-twinkle">100%</output></label><input id="fx-twinkle" name="twinkle" type="range" min="0" max="130" value="100"></div>
+ <fieldset class="message-setting"><legend data-i18n="loveFieldset">彩蛋文字（1→2→3→爱心）</legend>
+  <label for="fx-love-text"><span data-i18n="loveTextLabel">显示文字</span> <input id="fx-love-text" name="loveText" type="text" maxlength="40" placeholder="留空则不显示文字（默认：你好世界，Hello World）" data-i18n-placeholder="loveTextPlaceholder" value="你好世界，Hello World"></label>
+  <p class="subtle" data-i18n-html="loveTextHint">留空＝只放爱心不放文字。字数越多会自动多分一行、字相应变小，<b>20 字以内最清楚</b>。</p>
+  <label for="fx-love-color"><span data-i18n="loveColor">字体颜色</span> <input id="fx-love-color" name="loveTextColor" type="color" value="#ffe6b4"></label>
+  <div><label for="fx-love-size"><span data-i18n="loveSize">文字大小</span> <output for="fx-love-size">100%</output></label><input id="fx-love-size" name="loveTextSize" type="range" min="60" max="160" value="100"></div>
+ </fieldset>
+ <fieldset class="lighting-toggles"><legend data-i18n="sceneDetails">场景细节</legend>
+  <label><input name="reflection" type="checkbox" checked><span data-i18n="detailToggles.0">树下倒影</span></label>
+  <label><input name="foreground" type="checkbox" checked><span data-i18n="detailToggles.1">前景星尘</span></label>
+  <label><input name="crystals" type="checkbox" checked><span data-i18n="detailToggles.2">枝头水晶</span></label>
+  <label><input name="decorations" type="checkbox" checked><span data-i18n="detailToggles.3">节日挂饰</span></label>
+  <label><input name="photoLight" type="checkbox" checked><span data-i18n="detailToggles.4">照片枝光</span></label>
+  <label><input name="bellSound" type="checkbox"><span data-i18n="detailToggles.5">轻铃音</span></label>
+ </fieldset>
+ <button type="reset" class="quiet" data-i18n="resetDefault">恢复默认</button>
+</form></details>
+<details class="lighting-settings" id="music-settings"><summary data-i18n="musicSettings">♫ 音乐导入与播放</summary>
+<div class="lighting-form music-form">
+ <label class="music-gesture-toggle"><input id="music-gesture-enabled" type="checkbox" checked><span data-i18n="musicGestureEnabled">启用手势控制音乐</span></label>
+ <label class="music-gesture-toggle"><input id="gesture-hud-enabled" type="checkbox" checked><span data-i18n="hudEnabled">显示左上角手势反馈</span></label>
+<label class="music-upload" for="music-files" data-i18n="musicUpload">导入音乐（可多选，仅本地播放）</label>
+<input id="music-files" type="file" accept="audio/*" multiple>
+<ol id="music-list" class="music-list"><li class="subtle" data-i18n="musicLoading">正在加载内置音乐…</li></ol>
+<p class="subtle" data-i18n="musicBuiltinHint">内置《圣诞快乐，劳伦斯先生》。点曲名切歌，点右侧 × 删除（导错了也能删；删掉内置曲目后可用「恢复内置音乐」找回）。</p>
+ <div class="music-controls"><button id="music-toggle" type="button" class="quiet" data-i18n="musicPlay">播放</button><button id="music-stop" type="button" class="quiet" data-i18n="musicStop">停止</button><button id="music-prev" type="button" class="quiet" data-i18n="musicPrev">上一首</button><button id="music-next" type="button" class="quiet" data-i18n="musicNext">下一首</button><button id="music-restore" type="button" class="quiet" title="把删掉的内置曲目找回来" data-i18n="musicRestore" data-i18n-title="musicRestoreTitle">恢复内置音乐</button></div>
+ <label for="music-mode"><span data-i18n="musicMode">播放模式</span><select id="music-mode"><option value="single" data-i18n="musicModes.single">单曲循环</option><option value="sequential" selected data-i18n="musicModes.sequential">顺序播放</option><option value="shuffle" data-i18n="musicModes.shuffle">随机播放</option></select></label>
+ <div><label for="music-volume"><span data-i18n="musicVolume">音量</span> <output id="music-volume-value">80%</output></label><input id="music-volume" type="range" min="0" max="100" value="80"></div>
+ <p id="music-status" class="subtle" data-i18n="musicStatusEmpty">未导入音乐</p>
+ <details class="music-binding-help" open><summary data-i18n="musicBindingsTitle">音乐手势对照（右手，都要敲两下）</summary>
+  <ul class="gesture-legend" data-i18n-items="musicBindings">
+   <li data-i18n-item>拇指敲食指两下 → 播放 / 暂停（正在放就停，没在放就开始）</li>
+   <li data-i18n-item>拇指敲中指两下 → 上一曲</li>
+   <li data-i18n-item>拇指敲无名指两下 → 下一曲</li>
+   <li data-i18n-item>拇指敲小指两下 → 切换播放模式（顺序 / 随机 / 单曲循环）</li>
+  </ul>
+  <p class="subtle" data-i18n-html="musicBindingHelpHtml">做这类敲击时，左上角会显示「认成了什么手势 / 执行了哪条指令 / 成没成」。嫌左上角挡画面，可以在上面关掉「显示左上角手势反馈」。</p>
+ </details>
+</div></details>
+<details class="input-help" id="input-help"><summary data-i18n="inputHelp">其他（旧版是键盘与鼠标）</summary><div class="language-setting"><label for="language-select" data-i18n="languageName">语言</label><select id="language-select" aria-label="界面语言" data-i18n-aria="languageAria" data-i18n-title="languageName"></select></div><p data-i18n="inputHelpBody">拖动旋转，滚轮缩放。点击照片球或缩略图查看，方向键翻页，Esc 关闭。底部可切换形态、暂停自转和调整画质。</p><div class="usage-log-row"><label class="music-gesture-toggle"><input id="usage-log-enabled" type="checkbox"><span data-i18n="usageLogEnabled">记录本次使用日志</span></label><button id="usage-log-export" type="button" class="quiet" disabled data-i18n="exportLog">导出日志</button></div><p id="usage-log-status" class="subtle" data-i18n="usageLogOff">未开启。开启后只记录这一次使用（每次打开软件都要手动开启），关掉或刷新即清空，不上传、不长期保存。</p></details>
+<div class="camera-row"><select id="camera" aria-label="视频输入" data-i18n-aria="cameraSelectAria"><option value="" data-i18n="cameraAuto">自动选择摄像头</option></select></div><div id="status" role="status" data-i18n="statusIntro">点击「开启手势」允许电脑摄像头即可隔空互动，也可以直接用鼠标探索。</div><details><summary><span data-i18n="gestureSettings">手势识别设置</span> <span id="gesture" data-i18n="waitGesture">等待手势</span></summary><div class="diagnostics"><span id="device" data-i18n="notConnected">未连接</span><span id="fps">— 次 / 秒</span></div><div class="checks"><label><input id="swap-hands" type="checkbox" checked><span data-i18n="swapHands">交换左右手标签</span></label><label><input id="skeleton" type="checkbox"><span data-i18n="skeleton">显示骨骼</span></label></div><label class="threshold-label" for="threshold"><span data-i18n="pinchSensitivity">捏合灵敏度</span> <output id="threshold-value">0.28</output></label><input id="threshold" type="range" min="0.15" max="0.5" step="0.01" value="0.28"><span class="subtle"><span data-i18n="fingerRatio">指尖距离 / 掌宽：</span><span id="ratio">—</span></span><div hidden id="meter"></div><p id="hint" class="subtle" data-i18n="bothHandsHint">双手均可入画</p></details></div></section>
+<aside id="camera-inset" hidden aria-label="摄像头预览" data-i18n-aria="cameraInsetAria">
+ <video id="video" muted playsinline></video>
+ <canvas id="overlay" aria-hidden="true"></canvas>
+ <button id="hide-camera" type="button" title="隐藏小窗，手势继续运行" data-i18n="hideCamera" data-i18n-title="hideCameraTitle">隐藏小窗</button>
+</aside>
+<nav class="shape-dock" aria-label="粒子形态" data-i18n-aria="shapeDockAria"><button data-shape="tree" class="selected"><span class="shape-icon">♧</span><span class="shape-name" data-i18n="shapeName.tree">圣诞树</span></button><button data-shape="cloud"><span class="shape-icon">✧</span><span class="shape-name" data-i18n="shapeName.cloud">星光云</span></button><button data-shape="ring"><span class="shape-icon">❋</span><span class="shape-name" data-i18n="shapeName.ring">圣诞花环</span></button><button data-shape="heart"><span class="shape-icon">♡</span><span class="shape-name" data-i18n="shapeName.heart">爱心</span></button></nav>
+<footer><span><span class="footer-tagline" data-i18n="footerTagline">MADE OF LIGHT & LITTLE MEMORIES</span><small id="creator-credit"></small></span><span><span data-i18n="footerHint">拖动旋转 · 滚轮缩放 · </span><span id="photo-pick-hint" data-i18n="photoPickHint">点击照片球</span></span><button class="quiet" id="motion" data-i18n="pauseRotate">暂停自转</button><select id="quality" aria-label="画质" data-i18n-aria="qualityAria"><option value="high" data-i18n="qualityHigh">精细画质</option><option value="low" data-i18n="qualityLow">流畅画质</option></select></footer>
+<div id="loading" role="status" data-i18n="loading">正在点亮圣诞树…</div>
+<dialog id="photo-dialog" aria-label="照片查看" data-i18n-aria="photoDialogAria" aria-describedby="photo-title"><div class="photo-frame"><img id="large-photo" alt="选中的圣诞回忆" data-i18n-alt="largePhotoAlt"><span class="photo-glass" aria-hidden="true"></span><canvas id="christmas-frame-canvas" class="christmas-frame-canvas" aria-hidden="true"></canvas><button id="close-photo" aria-label="关闭照片" title="关闭照片" data-i18n-aria="closePhoto" data-i18n-title="closePhoto">×</button></div><div class="photo-caption"><span id="photo-title"></span></div><div class="photo-nav"><button id="previous-photo" aria-label="上一张" data-i18n-aria="prevPhoto" data-i18n="prevPhoto">上一张</button><span id="photo-index"></span><button id="next-photo" aria-label="下一张" data-i18n-aria="nextPhoto" data-i18n="nextPhoto">下一张</button></div></dialog>
+<script type="module" src="src/christmas.js"></script>
+</body></html>

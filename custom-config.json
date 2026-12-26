@@ -1,0 +1,117 @@
+{
+  "theme": "classic",
+  "defaultShape": "tree",
+  "autoStartCamera": true,
+  "lighting": {
+    "treeBrightness": 150,
+    "cloudBrightness": 170,
+    "glow": 150,
+    "twinkle": 130,
+    "greenery": "balanced",
+    "photoCount": 15,
+    "reflection": true,
+    "foreground": true,
+    "crystals": true,
+    "decorations": true,
+    "decorationCount": 21,
+    "photoLight": true,
+    "bellSound": true,
+    "treeColor": "theme",
+    "ribbonColor": "theme",
+    "loveText": "Joyeux Noël Mon courageux magicien",
+    "loveTextColor": "#ffe6b4",
+    "loveTextSize": 107
+  },
+  "settings": {
+    "lighting": {
+      "treeBrightness": 150,
+      "cloudBrightness": 170,
+      "glow": 150,
+      "twinkle": 130,
+      "greenery": "balanced",
+      "photoCount": 15,
+      "reflection": true,
+      "foreground": true,
+      "crystals": true,
+      "decorations": true,
+      "decorationCount": 21,
+      "photoLight": true,
+      "bellSound": true,
+      "treeColor": "theme",
+      "ribbonColor": "theme",
+      "loveText": "Joyeux Noël Mon courageux magicien",
+      "loveTextColor": "#ffe6b4",
+      "loveTextSize": 107
+    },
+    "ui": {
+      "language": "fr",
+      "hudVisible": false
+    },
+    "extra": {
+      "hiddenMusic": []
+    }
+  },
+  "photos": [
+    {
+      "src": "photos/photo-14.png",
+      "title": "Quête débloquée ✨"
+    },
+    {
+      "src": "photos/photo-04.mp4",
+      "title": "Bienvenue dans la magie ✨"
+    },
+    {
+      "src": "photos/photo-09.png",
+      "title": "Joyeux Noël 🎄"
+    },
+    {
+      "src": "photos/photo-12.png",
+      "title": "Mon courageux magicien Pierre"
+    },
+    {
+      "src": "photos/photo-05.png",
+      "title": "C'est pour toi"
+    },
+    {
+      "src": "photos/photo-08.png",
+      "title": "Je crois que ça te plaira"
+    },
+    {
+      "src": "photos/photo-07.png",
+      "title": "Et que la magie continue… ✨🌲"
+    },
+    {
+      "src": "photos/photo-15.png",
+      "title": "Si tu restes bien sage~"
+    },
+    {
+      "src": "photos/photo-11.png",
+      "title": "Mhh… je crois que oui 😏"
+    },
+    {
+      "src": "photos/photo-16.jpg",
+      "title": "Tu veux débloquer d'autres récompenses"
+    },
+    {
+      "src": "photos/photo-03.png",
+      "title": "Alors sois plus courageux, magicien ~"
+    },
+    {
+      "src": "photos/photo-10.png",
+      "title": "La vraie récompense t'attend en vrai. 🔓"
+    },
+    {
+      "src": "photos/photo-06.png",
+      "title": "Continue comme ça, magicien ~ ✨"
+    },
+    {
+      "src": "photos/photo-02.jpg",
+      "title": "🎄"
+    },
+    {
+      "src": "photos/photo-01.jpg",
+      "title": "✨"
+    }
+  ],
+  "configVersion": "1798306477164"
+}
