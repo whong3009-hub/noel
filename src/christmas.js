@@ -5,7 +5,7 @@ import {fingerShapes} from './hand-routing.js';
 import {nextPhotoIndex,movePhotoInOrder} from './shapes.js';
 import {SpreadMotion} from './particle-motion.js';
 import {connectLighting,MAX_PHOTO_COUNT,DEFAULT_LOVE_TEXT} from './lighting-settings.js';
-import {loadSettings,getUi,getExtra,uiValue,patchSettings,flushSettings,settingsBackend} from './settings-store.js';
+import {loadSettings,getLighting,getUi,getExtra,uiValue,patchSettings,flushSettings,settingsBackend} from './settings-store.js';
 import {SceneBells} from './scene-bells.js';
 import {returnPhotoFlight} from './photo-effects.js';
 import {ChristmasPhotoFrame} from './photo-frame.js';
@@ -40,7 +40,7 @@ let loveTextSettings={text:DEFAULT_LOVE_TEXT};     // 彩蛋文字，由设置�
 // 即使 beacon 没发出，服务端也会在心跳超时（默认 3 秒）后自行退出。
 (()=>{
  let closing=false;
- const ping=()=>{if(closing)return;try{fetch('/heartbeat',{cache:'no-store'}).catch(()=>{});}catch{}};
+ const ping=()=>{if(closing||settingsBackend()!=='json')return;try{fetch('/heartbeat',{cache:'no-store'}).catch(()=>{});}catch{}};
  const timer=setInterval(ping,800);
  ping();
  const notifyClose=()=>{
